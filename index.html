@@ -40,12 +40,10 @@
         <span class="ribbon-leaf right"></span>
       </div>
 
-      <!-- 3. QR CODE (between Invitation and "You are warmly invited") -->
+      <!-- 3. PERSONAL QR CODE -->
       <section class="qr-section">
         <div id="qrBox" class="qr-box"></div>
-        <div class="qr-caption">Scan to view invitee &amp; check-in</div>
-        <!-- Manual selector fallback for all 70 invitees -->
-        <select id="inviteeSelect" class="invitee-select" aria-label="Select invitee"></select>
+        <div class="qr-caption">Your personal invitation QR code</div>
       </section>
 
       <!-- 4. INVITATION TEXT -->
@@ -94,15 +92,13 @@
         </div>
       </section>
 
-      <!-- Personalized Invitee Bar (filled when QR is scanned/selected) -->
+      <!-- 7. INVITEE NAME -->
       <section id="inviteeCard" class="invitee-card">
         <div class="invitee-label">INVITEE</div>
         <div id="inviteeName" class="invitee-name">Ishaka Sheriff</div>
-        <button id="checkInBtn" class="checkin-btn" type="button">Confirm Attendance</button>
-        <div id="checkInStatus" class="checkin-status"></div>
       </section>
 
-      <!-- 7. BOTTOM WAVES -->
+      <!-- 8. BOTTOM WAVES -->
       <footer class="bottom-waves">
         <svg viewBox="0 0 720 120" preserveAspectRatio="none">
           <path d="M0,70 C180,0 420,110 720,30 L720,120 L0,120 Z" fill="#1a4e8a"/>
