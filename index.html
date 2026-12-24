@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMCP Office Retreat · Invitation</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="invite-page">
+    <div class="card">
+
+      <!-- Top wave corner accents -->
+      <div class="corner-wave corner-wave-right"></div>
+      <div class="corner-wave corner-wave-left"></div>
+
+      <!-- 1. LOGO & PROGRAMME -->
+      <header class="invite-header">
+        <!-- Replace src with your uploaded NMCP logo file if you have it -->
+        <div class="nmcp-logo">
+          <svg viewBox="0 0 120 90" width="72" height="54" aria-label="NMCP Logo">
+            <circle cx="60" cy="24" r="15" fill="none" stroke="#d93025" stroke-width="4"/>
+            <path d="M50 35 L60 24 L70 35" fill="none" stroke="#1a4e8a" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="60" cy="24" rx="2.5" ry="6" fill="#111"/>
+            <path d="M46 24 H74 M60 17 V31" stroke="#111" stroke-width="2"/>
+            <path d="M22 44 Q60 34 98 44" fill="none" stroke="#1a4e8a" stroke-width="4"/>
+            <path d="M74 44 Q88 40 100 44" fill="none" stroke="#3ba34a" stroke-width="4"/>
+          </svg>
+        </div>
+        <h2 class="org-name">National Malaria Control Programme<br>(NMCP)</h2>
+      </header>
+
+      <!-- 2. INVITATION RIBBON -->
+      <div class="ribbon-wrap">
+        <span class="ribbon-leaf left"></span>
+        <div class="ribbon">
+          <span class="ribbon-text">Invitation</span>
+        </div>
+        <span class="ribbon-leaf right"></span>
+      </div>
+
+      <!-- 3. QR CODE (between Invitation and "You are warmly invited") -->
+      <section class="qr-section">
+        <div id="qrBox" class="qr-box"></div>
+        <div class="qr-caption">Scan to view invitee &amp; check-in</div>
+        <!-- Manual selector fallback for all 70 invitees -->
+        <select id="inviteeSelect" class="invitee-select" aria-label="Select invitee"></select>
+      </section>
+
+      <!-- 4. INVITATION TEXT -->
+      <p class="warmly">You are warmly invited to the</p>
+      <h1 class="event-title">NMCP Office Retreat</h1>
+      <div class="green-arc"></div>
+
+      <!-- 5. DESCRIPTION ON LIGHT GREEN BRUSH -->
+      <div class="brush-box">
+        <p>
+          A time to reflect, learn, strategize, and strengthen
+          our teamwork for a more effective
+          malaria response in Sierra Leone.
+        </p>
+      </div>
+
+      <!-- 6. DATE / TIME / VENUE -->
+      <section class="event-meta">
+        <div class="meta-left">
+          <div class="meta-row">
+            <svg class="icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#1a4e8a" stroke-width="2">
+              <rect x="3" y="5" width="18" height="16" rx="2"/>
+              <path d="M3 10 H21 M8 3 V7 M16 3 V7"/>
+            </svg>
+            <div class="meta-date">
+              <strong>Sunday,</strong><br>
+              <strong>27th December 2026</strong>
+            </div>
+          </div>
+          <div class="meta-row time-row">
+            <svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1a4e8a" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7 V12 L15.5 14"/>
+            </svg>
+            <span class="meta-time">9:00 AM</span>
+          </div>
+        </div>
+
+        <div class="meta-divider"></div>
+
+        <div class="meta-right">
+          <svg class="icon" viewBox="0 0 24 24" width="30" height="30" fill="#1a4e8a">
+            <path d="M12 2 C7.6 2 4 5.6 4 10 C4 15.5 12 22 12 22 C12 22 20 15.5 20 10 C20 5.6 16.4 2 12 2 Z M12 13 C10.3 13 9 11.7 9 10 C9 8.3 10.3 7 12 7 C13.7 7 15 8.3 15 10 C15 11.7 13.7 13 12 13 Z"/>
+          </svg>
+          <span class="venue-name">John Obey</span>
+        </div>
+      </section>
+
+      <!-- Personalized Invitee Bar (filled when QR is scanned/selected) -->
+      <section id="inviteeCard" class="invitee-card">
+        <div class="invitee-label">INVITEE</div>
+        <div id="inviteeName" class="invitee-name">Ishaka Sheriff</div>
+        <button id="checkInBtn" class="checkin-btn" type="button">Confirm Attendance</button>
+        <div id="checkInStatus" class="checkin-status"></div>
+      </section>
+
+      <!-- 7. BOTTOM WAVES -->
+      <footer class="bottom-waves">
+        <svg viewBox="0 0 720 120" preserveAspectRatio="none">
+          <path d="M0,70 C180,0 420,110 720,30 L720,120 L0,120 Z" fill="#1a4e8a"/>
+          <path d="M0,85 C220,30 460,115 720,55 L720,120 L0,120 Z" fill="#2d7d46" opacity="0.9"/>
+        </svg>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
