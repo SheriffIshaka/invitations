@@ -1,0 +1,245 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #eaf3fb;
+  color: #12263a;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.invite-page {
+  width: 100%;
+  max-width: 480px;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(180deg, #cfe7fb 0%, #eaf6ff 35%, #ffffff 100%);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(10, 40, 80, 0.18);
+}
+
+/* Corner decorative waves */
+.corner-wave {
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 90px;
+  pointer-events: none;
+}
+.corner-wave-right {
+  right: 0;
+  background: linear-gradient(135deg, transparent 45%, #1a4e8a 46%, #1a4e8a 62%, #3ba34a 63%);
+  border-bottom-left-radius: 100%;
+}
+.corner-wave-left {
+  left: 0;
+  background: linear-gradient(225deg, transparent 45%, #1a4e8a 46%, #1a4e8a 62%, #3ba34a 63%);
+  border-bottom-right-radius: 100%;
+}
+
+/* Header */
+.invite-header {
+  text-align: center;
+  padding: 26px 20px 8px;
+  position: relative;
+  z-index: 2;
+}
+.nmcp-logo { margin-bottom: 6px; }
+.org-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f2b4c;
+  line-height: 1.28;
+}
+
+/* Ribbon */
+.ribbon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 14px 4px;
+  position: relative;
+  z-index: 2;
+}
+.ribbon {
+  background: #14498a;
+  padding: 8px 28px 10px;
+  border-radius: 10px 10px 14px 14px;
+  box-shadow: 0 4px 10px rgba(20, 73, 138, 0.35);
+  position: relative;
+}
+.ribbon-text {
+  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: 2.3rem;
+  color: #ffffff;
+  line-height: 1;
+}
+.ribbon-leaf {
+  width: 22px;
+  height: 14px;
+  background: #3ba34a;
+  display: inline-block;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+.ribbon-leaf.left { transform: rotate(-25deg); }
+.ribbon-leaf.right { transform: rotate(25deg); }
+
+/* QR Section */
+.qr-section {
+  text-align: center;
+  padding: 6px 16px 4px;
+  position: relative;
+  z-index: 2;
+}
+.qr-box {
+  display: inline-flex;
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 43, 76, 0.18);
+  border: 2px solid #14498a;
+}
+.qr-box img, .qr-box canvas { display: block; width: 108px; height: 108px; }
+.qr-caption {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #14498a;
+  text-transform: uppercase;
+}
+.invitee-select {
+  margin-top: 6px;
+  max-width: 230px;
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #9ec2e6;
+  background: #ffffff;
+  color: #0f2b4c;
+}
+
+/* Titles */
+.warmly {
+  text-align: center;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #12263a;
+  margin-top: 8px;
+  padding: 0 16px;
+}
+.event-title {
+  text-align: center;
+  font-size: 1.95rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #0f2b4c;
+  line-height: 1.1;
+  margin: 2px 10px 0;
+}
+.green-arc {
+  width: 58%;
+  height: 12px;
+  margin: 4px auto 8px;
+  border-top: 4px solid #3ba34a;
+  border-radius: 50%;
+}
+
+/* Brush highlight box */
+.brush-box {
+  margin: 8px 20px 12px;
+  padding: 12px 16px;
+  text-align: center;
+  background: #dff2d8;
+  border-radius: 28px 36px 24px 32px / 20px 26px 22px 28px;
+  box-shadow: inset 0 0 0 1px rgba(59, 163, 74, 0.15);
+}
+.brush-box p {
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #102a43;
+  line-height: 1.42;
+}
+
+/* Event meta */
+.event-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 18px 12px;
+}
+.meta-left { display: flex; flex-direction: column; gap: 4px; }
+.meta-row { display: flex; align-items: center; gap: 8px; }
+.meta-date { font-size: 0.9rem; color: #102a43; line-height: 1.25; }
+.meta-time { font-size: 0.9rem; font-weight: 700; color: #102a43; }
+.meta-divider { width: 1px; height: 46px; background: #9ec2e6; }
+.meta-right { display: flex; align-items: center; gap: 6px; }
+.venue-name { font-size: 1.05rem; font-weight: 800; color: #102a43; }
+
+/* Personalized Invitee Card */
+.invitee-card {
+  margin: 4px 20px 16px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 2px solid #14498a;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(20, 73, 138, 0.12);
+  position: relative;
+  z-index: 2;
+}
+.invitee-label {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #3ba34a;
+  text-transform: uppercase;
+}
+.invitee-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f2b4c;
+  margin: 2px 0 8px;
+}
+.checkin-btn {
+  background: #14498a;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.checkin-btn:hover { background: #0e376b; }
+.checkin-btn:disabled { background: #8fb2d6; cursor: not-allowed; }
+.checkin-status {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  min-height: 16px;
+}
+.checkin-status.ok { color: #1b7a34; }
+.checkin-status.err { color: #b3261e; }
+
+/* Bottom waves */
+.bottom-waves {
+  position: relative;
+  height: 78px;
+  margin-top: 8px;
+}
+.bottom-waves svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
