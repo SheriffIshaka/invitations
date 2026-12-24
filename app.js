@@ -26,6 +26,7 @@ const INVITEES = [
 
 const qrBox = document.getElementById('qrBox');
 const inviteeNameEl = document.getElementById('inviteeName');
+const inviteeSelect = document.getElementById('inviteeSelect');
 
 function getInviteeFromURL() {
   const params = new URLSearchParams(window.location.search);
@@ -33,8 +34,9 @@ function getInviteeFromURL() {
 }
 
 function buildInviteeURL(name) {
-  const base = window.location.origin + window.location.pathname;
-  return `${base}?invitee=${encodeURIComponent(name)}`;
+  const inviteURL = new URL('index.html', window.location.href);
+  inviteURL.searchParams.set('invitee', name);
+  return inviteURL.toString();
 }
 
 function renderQR(name) {
@@ -42,8 +44,8 @@ function renderQR(name) {
   if (typeof QRCode !== 'undefined') {
     new QRCode(qrBox, {
       text: buildInviteeURL(name),
-      width: 108,
-      height: 108,
+      width: 180,
+      height: 180,
       colorDark: '#0f2b4c',
       colorLight: '#ffffff',
       correctLevel: QRCode.CorrectLevel.M
@@ -53,10 +55,25 @@ function renderQR(name) {
   }
 }
 
+function applyInvitee(name) {
+  inviteeNameEl.textContent = name;
+  renderQR(name);
+}
+
+if (inviteeSelect) {
+  INVITEES.forEach((name, i) => {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = `${String(i + 1).padStart(2, '0')} · ${name}`;
+    inviteeSelect.appendChild(option);
+  });
+  inviteeSelect.addEventListener('change', () => applyInvitee(inviteeSelect.value));
+}
+
 const urlInvitee = getInviteeFromURL();
 const initialName = (urlInvitee && INVITEES.includes(urlInvitee))
   ? urlInvitee
   : INVITEES[0];
 
-inviteeNameEl.textContent = initialName;
-renderQR(initialName);
+if (inviteeSelect) inviteeSelect.value = initialName;
+applyInvitee(initialName);
