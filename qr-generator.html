@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Invitee QR Code · NMCP Retreat</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <main class="invite-page">
+    <section class="card invitee-card">
+      <h1 class="event-title">Create Personal QR Code</h1>
+      <label class="invitee-label" for="inviteeSelect">Select invitee</label>
+      <select id="inviteeSelect" class="invitee-select" aria-label="Select invitee"></select>
+      <p id="inviteeName" class="invitee-name"></p>
+      <div id="qrBox" class="qr-box" aria-label="Personal invitation QR code"></div>
+      <p class="qr-caption">Scan or screenshot this code to share their invitation.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
