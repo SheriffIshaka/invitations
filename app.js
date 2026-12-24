@@ -11,9 +11,13 @@ const MEETING_VENUE = 'John Obey';
 // =====================================================
 const INVITEES = [
   "Ishaka Sheriff",
-  // --- Replace the 69 placeholders below with your actual invitees ---
-  "Invitee 02", "Invitee 03", "Invitee 04", "Invitee 05",
-  "Invitee 06", "Invitee 07", "Invitee 08", "Invitee 09", "Invitee 10",
+  "Dr. Abdul Mac Falama",
+  "Mr. Philip Brewah",
+  "Mr. John Seppeh",
+  "Mr. Stanley Kenneth Ansumana",
+  "Mariama Bangura",
+  // --- Replace the remaining placeholders below with your actual invitees ---
+  "Invitee 07", "Invitee 08", "Invitee 09", "Invitee 10",
   "Invitee 11", "Invitee 12", "Invitee 13", "Invitee 14", "Invitee 15",
   "Invitee 16", "Invitee 17", "Invitee 18", "Invitee 19", "Invitee 20",
   "Invitee 21", "Invitee 22", "Invitee 23", "Invitee 24", "Invitee 25",
