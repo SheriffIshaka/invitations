@@ -1,13 +1,5 @@
 // =====================================================
-// 1. CONFIGURATION
-// =====================================================
-const API_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE'; // ends with /exec
-const MEETING_TITLE = 'NMCP Office Retreat';
-const MEETING_VENUE = 'John Obey';
-
-// =====================================================
-// 2. 70 INVITEES — STARTS WITH "Ishaka Sheriff"
-//    Replace remaining 69 names with your real list.
+// 1. 70 INVITEES — STARTS WITH "Ishaka Sheriff"
 // =====================================================
 const INVITEES = [
   "Ishaka Sheriff",
@@ -32,32 +24,9 @@ const INVITEES = [
   "Invitee 66", "Invitee 67", "Invitee 68", "Invitee 69", "Invitee 70"
 ];
 
-// =====================================================
-// 3. DOM REFERENCES
-// =====================================================
-const qrBox         = document.getElementById('qrBox');
-const inviteeSelect = document.getElementById('inviteeSelect');
+const qrBox = document.getElementById('qrBox');
 const inviteeNameEl = document.getElementById('inviteeName');
-const checkInBtn    = document.getElementById('checkInBtn');
-const checkInStatus = document.getElementById('checkInStatus');
 
-let currentInvitee = INVITEES[0];
-
-// =====================================================
-// 4. INITIALIZE INVITEE DROPDOWN (70 entries)
-// =====================================================
-INVITEES.forEach((name, i) => {
-  const opt = document.createElement('option');
-  opt.value = name;
-  opt.textContent = `${String(i + 1).padStart(2, '0')} · ${name}`;
-  inviteeSelect.appendChild(opt);
-});
-inviteeSelect.value = INVITEES[0];
-
-// =====================================================
-// 5. BUILD PERSONAL INVITATION URL FOR QR CODE
-//    Scanning opens: currentPageURL?invitee=Ishaka%20Sheriff
-// =====================================================
 function getInviteeFromURL() {
   const params = new URLSearchParams(window.location.search);
   return params.get('invitee');
@@ -68,9 +37,6 @@ function buildInviteeURL(name) {
   return `${base}?invitee=${encodeURIComponent(name)}`;
 }
 
-// =====================================================
-// 6. RENDER QR CODE
-// =====================================================
 function renderQR(name) {
   qrBox.innerHTML = '';
   if (typeof QRCode !== 'undefined') {
@@ -83,83 +49,14 @@ function renderQR(name) {
       correctLevel: QRCode.CorrectLevel.M
     });
   } else {
-    // Fallback if CDN blocked
     qrBox.textContent = 'QR unavailable';
   }
 }
 
-// =====================================================
-// 7. APPLY INVITEE TO PAGE
-// =====================================================
-function applyInvitee(name) {
-  currentInvitee = name;
-  inviteeNameEl.textContent = name;
-  inviteeSelect.value = name;
-  checkInStatus.textContent = '';
-  checkInStatus.className = 'checkin-status';
-  checkInBtn.disabled = false;
-  renderQR(name);
-}
-
-// =====================================================
-// 8. CHECK-IN SUBMISSION TO GOOGLE SHEET
-//    Matches Digital Attendance Code.gs expectations:
-//    first_name, last_name, email, phone, organization,
-//    meeting_title, meeting_venue
-// =====================================================
-async function submitCheckIn() {
-  const fullName = currentInvitee.trim();
-  const parts = fullName.split(/\s+/);
-  const firstName = parts[0] || '';
-  const lastName  = parts.slice(1).join(' ') || '';
-
-  const payload = {
-    timestamp: new Date().toISOString(),
-    first_name: firstName,
-    last_name: lastName,
-    email: `${firstName.toLowerCase()}.${lastName.toLowerCase().replace(/\s+/g,'')}@noreply.local`,
-    phone: 'INVITE-QR',
-    organization: 'NMCP-MoH',
-    meeting_title: MEETING_TITLE,
-    meeting_venue: MEETING_VENUE
-  };
-
-  checkInBtn.disabled = true;
-  checkInStatus.textContent = 'Confirming...';
-  checkInStatus.className = 'checkin-status';
-
-  try {
-    await fetch(API_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
-    });
-    checkInStatus.textContent = '✓ Attendance confirmed for ' + fullName;
-    checkInStatus.className = 'checkin-status ok';
-  } catch (err) {
-    console.error(err);
-    checkInStatus.textContent = 'Submission failed. Try again.';
-    checkInStatus.className = 'checkin-status err';
-    checkInBtn.disabled = false;
-  }
-}
-
-// =====================================================
-// 9. EVENTS
-// =====================================================
-inviteeSelect.addEventListener('change', () => {
-  applyInvitee(inviteeSelect.value);
-});
-
-checkInBtn.addEventListener('click', submitCheckIn);
-
-// =====================================================
-// 10. BOOT: URL ?invitee=... OR default Ishaka Sheriff
-// =====================================================
 const urlInvitee = getInviteeFromURL();
 const initialName = (urlInvitee && INVITEES.includes(urlInvitee))
   ? urlInvitee
   : INVITEES[0];
 
-applyInvitee(initialName);
+inviteeNameEl.textContent = initialName;
+renderQR(initialName);
